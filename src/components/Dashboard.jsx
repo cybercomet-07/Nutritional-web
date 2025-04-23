@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { useAuth } from '../context/AuthContext';
+import { useAuth } from '../contexts/AuthContext';
 
 // Sample data
 const meals = [
@@ -61,13 +61,27 @@ const profile = {
 };
 
 const Dashboard = () => {
-  const { user } = useAuth();
+  const { currentUser } = useAuth();
   const today = new Date().toLocaleDateString('en-US', { 
     weekday: 'long', 
     year: 'numeric', 
     month: 'long', 
     day: 'numeric' 
   });
+
+  // Add a check for currentUser
+  if (!currentUser) {
+    return (
+      <div className="min-h-screen bg-navy-darkest text-lightest-slate p-6 flex items-center justify-center">
+        <div className="text-center">
+          <h1 className="text-3xl font-bold mb-4">Please sign in to view your dashboard</h1>
+          <Link to="/login" className="btn-primary inline-block">
+            Sign In
+          </Link>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-navy-darkest text-lightest-slate p-6">
@@ -76,7 +90,7 @@ const Dashboard = () => {
         <header className="flex justify-between items-center">
           <div>
             <h1 className="text-3xl font-bold mb-2">
-              Welcome back, {profile.name}
+              Welcome back, {currentUser.email}
             </h1>
             <p className="text-slate">{today}</p>
           </div>
